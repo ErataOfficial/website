@@ -2993,11 +2993,15 @@ html.no-js .site-head {
 .listen { position: relative; isolation: isolate; }
 .listen-bg {
   position: absolute; inset: 0 0 auto 0; height: min(100%, 1250px); z-index: -1;
-  background: url("../img/hileli-bg.webp") center / cover no-repeat;
-  opacity: 0; transition: opacity .6s ease; pointer-events: none;
+  overflow: hidden; pointer-events: none; visibility: hidden;
+  transform: translateZ(0); /* ayrı katman: kaydırırken yeniden boyanmasın */
 }
+.listen-bg img { width: 100%; height: 100%; object-fit: cover; }
 .listen-bg::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, #0b0b0a 0%, rgba(11,11,10,.68) 22%, rgba(11,11,10,.74) 65%, #0b0b0a 100%);
 }
-.listen:has(.feature[data-current="hileli"]) .listen-bg { opacity: 1; }
+.listen-bg.is-on { visibility: visible; }
+
+/* Listen bölümünde belirme animasyonu yok: kaydırırken takılıyordu. */
+.listen [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; filter: none !important; clip-path: none !important; }

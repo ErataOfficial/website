@@ -399,6 +399,7 @@
     if (!release) return;
     currentFeature = id;
     feature.dataset.current = id;
+    document.querySelector(".listen-bg")?.classList.toggle("is-on", id === "hileli");
 
     if (animate) {
       setFeatureImage(release);
