@@ -3,9 +3,27 @@
    checked 26 October 2026. Update this file when a release is added. */
 
 window.ERATA = {
-  featured: ["zenith", "artosm", "liminal", "portalist", "more-than-one"],
+  featured: ["hileli", "zenith", "artosm", "liminal", "portalist"],
 
   releases: [
+    {
+      id: "hileli",
+      year: 2027,
+      title: "Hileli (Erata Remix)",
+      shortTitle: "Hileli (Erata Remix)",
+      credit: "manifest x Ajda Pekkan",
+      format: "Remix",
+      genre: "",
+      group: "remix",
+      date: "1 Jan 2027",
+      duration: "",
+      art: "assets/img/covers/hileli-art-900.webp",
+      artSmall: "assets/img/covers/hileli-art-480.webp",
+      scUrl: "https://soundcloud.com/erataofficial/manifest-x-ajda-pekkan-hileli",
+      externalUrl: "https://soundcloud.com/erataofficial/manifest-x-ajda-pekkan-hileli",
+      service: "SoundCloud",
+      blurb: "Erata's remix of “Hileli” by manifest and Ajda Pekkan."
+    },
     {
       id: "zenith",
       year: 2026,

@@ -414,7 +414,7 @@
 
     if (featureCredit) {
       let credit = release.credit;
-      if (release.id === "zenith") credit = "Mefjus & flowanastasia (Erata Remix)";
+      if (release.format === "Remix" && !release.title.includes("Remix)")) credit = `${credit} (Erata Remix)`;
       else if (release.label) credit = `${credit} / ${release.label}`;
       featureCredit.textContent = credit;
     }
@@ -423,8 +423,14 @@
     if (featureYear) featureYear.textContent = release.year;
     if (featureFormat) featureFormat.textContent = release.format;
     if (featureDate) featureDate.textContent = release.date;
-    if (featureGenre) featureGenre.textContent = release.genre || "Electronic";
-    if (featureDuration) featureDuration.textContent = release.duration;
+    if (featureGenre) {
+      featureGenre.textContent = release.genre || "";
+      featureGenre.parentElement.hidden = !release.genre;
+    }
+    if (featureDuration) {
+      featureDuration.textContent = release.duration;
+      featureDuration.parentElement.hidden = !release.duration;
+    }
     if (featureService) featureService.textContent = release.service;
     if (featureIndex) featureIndex.textContent = String(data.featured.indexOf(id) + 1).padStart(2, "0");
     if (featureAnnouncer) {
@@ -565,7 +571,7 @@
       playerSource.textContent = source;
     }
     if (playerElapsed) playerElapsed.textContent = "00:00";
-    if (playerDuration) playerDuration.textContent = release.duration;
+    if (playerDuration) playerDuration.textContent = release.duration || "--:--";
     if (playerProgress) playerProgress.style.width = "0%";
   }
 
@@ -633,7 +639,7 @@
     }
 
     if (heroPlay) {
-      const heroPlaying = isCurrent("zenith") && state.isPlaying;
+      const heroPlaying = isCurrent(data.featured[0]) && state.isPlaying;
       const span = $("span", heroPlay);
       heroPlay.classList.toggle("is-playing", heroPlaying);
       if (span) span.textContent = heroPlaying ? "Pause latest" : "Play latest";
@@ -660,6 +666,12 @@
         }
         return;
       }
+      // Süresi data.js'te olmayan parçalar için SoundCloud'dan al
+      widget.getDuration((ms) => {
+        if (!ms) return;
+        state.durationMs = ms;
+        if (playerDuration) playerDuration.textContent = formatTime(ms / 1000);
+      });
       state.isPlaying = true;
       state.isLoading = false;
       setLoading(false);
